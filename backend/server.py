@@ -451,7 +451,7 @@ async def generate_outfit(outfit_request: OutfitGenerate):
         
         # Parse recommendation
         selected_items = []
-        reasoning = ""
+        reasoning = recommendation
         
         try:
             lines = recommendation.split('\n')
@@ -466,9 +466,13 @@ async def generate_outfit(outfit_request: OutfitGenerate):
                     reasoning = line.replace('REASONING:', '').strip()
         except Exception as e:
             logger.error(f"Parsing recommendation error: {str(e)}")
-            # Fallback: select first few items
+        
+        # If no items were selected, use fallback logic
+        if not selected_items:
+            logger.info("No items parsed from AI response, using fallback selection")
             selected_items = wardrobe_items[:min(3, len(wardrobe_items))]
-            reasoning = "Selected a comfortable outfit from your wardrobe based on weather conditions."
+            if not reasoning or reasoning == recommendation:
+                reasoning = "Selected a comfortable outfit from your wardrobe based on weather conditions."
         
         # Update wear statistics
         for item in selected_items:
