@@ -25,9 +25,9 @@ export default function WardrobeScreen() {
 
   const filters = ['all', 'top', 'bottom', 'shoes', 'outerwear', 'accessory'];
 
-  useEffect(() => {
-    loadUserId();
-  }, []);
+  // useEffect(() => {
+  //   loadUserId();
+  // }, []);
 
   const loadUserId = async () => {
     const id = await AsyncStorage.getItem('userId');

@@ -24,9 +24,9 @@ export default function HomeScreen() {
   const [weather, setWeather] = useState<any>(null);
   const [userId, setUserId] = useState<string | null>(null);
 
-  useEffect(() => {
-    loadUserId();
-  }, []);
+  // useEffect(() => {
+  //   loadUserId();
+  // }, []);
 
   const loadUserId = async () => {
     const id = await AsyncStorage.getItem('userId');
@@ -104,7 +104,7 @@ export default function HomeScreen() {
         }
       >
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>Today's Outfit</Text>
+          <Text style={styles.headerTitle}>Todays Outfit</Text>
           <Text style={styles.headerSubtitle}>Personalized for you</Text>
         </View>
 
